@@ -246,5 +246,9 @@
   "car-transfer-assist-handles": {
     "pages": 10,
     "kb": 313
+  },
+  "transport-wheelchairs": {
+    "pages": 10,
+    "kb": 334
   }
 }
