@@ -58,7 +58,17 @@ Specifications below come from each manufacturer's own product page.
 
 One detail to confirm before buying: PELEGON's page describes the hook as forged steel in its summary and as aluminum alloy in its materials list. I could not resolve which is correct from the listing. If the hook material matters to you, ask the manufacturer.
 
-For current pricing, check each seller directly.
+## Where to buy
+
+These are plain links, not affiliate links. Prices change, so check the current price on each site.
+
+| Product | Amazon | Walmart | Manufacturer |
+| --- | --- | --- | --- |
+| Stander HandyBar | [HandyBar on Amazon](https://www.amazon.com/dp/B000GUKKMW) | [Search Walmart for HandyBar](https://www.walmart.com/search?q=Stander+HandyBar) | [Stander](https://stander.com/products/handybar) |
+| PELEGON Car Door Handle, 1 pack | [1 pack on Amazon](https://www.amazon.com/dp/B0FL155KKX) | [Search Walmart for PELEGON](https://www.walmart.com/search?q=PELEGON+car+door+handle) | [PELEGON](https://pelegon.com/products/car-cane-handle) |
+| PELEGON Car Door Handle, 2 pack | [2 pack on Amazon](https://www.amazon.com/dp/B0FL19F91L) | [Search Walmart for PELEGON](https://www.walmart.com/search?q=PELEGON+car+door+handle) | [PELEGON](https://pelegon.com/products/car-cane-handle) |
+
+Many lookalike handles from other brands appear in the same search results, often with higher weight claims. Before you buy, check that the listing is sold by the brand you want (on Amazon, look for "Visit the Stander Store" or "Visit the PELEGON Store" under the title). When we checked on December 7, 2026, we could not confirm a PELEGON listing at Walmart, so the Walmart link may show only other brands.
 
 ## Who tends to do well with one
 
@@ -163,7 +173,6 @@ These are general steps. Your therapist may change the sequence for your surgery
 
 A striker-latch handle is often one piece of a car transfer setup. Depending on the problem, a therapist may also consider:
 
-- A strap handle that buckles around the window frame, for vehicles where a striker handle does not fit
 - A swivel seat cushion to make turning easier
 - A firm cushion to raise a low seat
 - A leg lifter strap for bringing the legs in
@@ -178,7 +187,7 @@ Before using a car transfer assist handle, you should be assessed and trained in
 
 Do not start using one after a surgery, a fall, a stroke or a change in your condition without checking with your therapist first. Always read and follow the manufacturer's instructions and stated weight capacity. If a transfer feels unsafe, stop and ask for help.
 
-Product names are given as examples, not endorsements. Home Safety Solutions has no financial relationship with the manufacturers named here.
+Product names are given as examples, not endorsements. Home Safety Solutions has no financial relationship with the manufacturers or sellers named here, and earns nothing from the shopping links.
 
 ## Sources
 
