@@ -1095,7 +1095,66 @@
 <section class="page-head" id="top"><div class="wrap"><p class="breadcrumb"><a href="/">Home</a> / Articles and videos</p><div class="stripe-rule" aria-hidden="true"></div><h1>Articles and videos</h1><p class="lede">Clinician-written pieces on aging in place, fall prevention, and caregiving, plus videos as we add them. Practical, plain-spoken, and built around one idea: safety and independence are partners, not opposites.</p></div></section>
 <section class="page-body"><div class="wrap">
 
-<div class="library-section">
+<section class="article-search no-print no-narrate" data-article-search aria-labelledby="article-search-title">
+  <h2 id="article-search-title">Find an article to read or share</h2>
+  <p class="section-note">Search in everyday words or clinical terms. &ldquo;Dizzy&rdquo; also finds vertigo and BPPV, and small typos are fine. Put words in quotes for an exact phrase.</p>
+  <form role="search" action="/articles" method="get" class="search-form">
+    <label for="article-q" class="search-label">Search articles</label>
+    <div class="search-row">
+      <input id="article-q" name="q" type="search" autocomplete="off" spellcheck="false" maxlength="200" placeholder="For example: grab bars, oxygen tubing, Medicare">
+      <button type="submit" class="btn btn-primary">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        Search
+      </button>
+    </div>
+    <div class="search-filters">
+      <div>
+        <label for="article-topic">Topic</label>
+        <select id="article-topic" name="topic">
+          <option value="">All topics</option>
+          <option>Fall prevention</option>
+          <option>Health and medical</option>
+          <option>Room by room</option>
+          <option>Equipment and technology</option>
+          <option>Cost and coverage</option>
+          <option>For families</option>
+          <option>Planning a home safety visit</option>
+        </select>
+      </div>
+      <div>
+        <label for="article-sort">Sort by</label>
+        <select id="article-sort" name="sort">
+          <option value="relevance">Best match</option>
+          <option value="newest">Newest first</option>
+        </select>
+      </div>
+      <button type="button" class="btn btn-secondary btn-small" data-search-clear hidden>Clear search</button>
+    </div>
+  </form>
+  <div class="search-try">
+    <span id="search-try-label">Popular searches:</span>
+    <ul aria-labelledby="search-try-label">
+      <li><button type="button" data-try="grab bars">grab bars</button></li>
+      <li><button type="button" data-try="dizzy">dizzy</button></li>
+      <li><button type="button" data-try="falls at night">falls at night</button></li>
+      <li><button type="button" data-try="dementia">dementia</button></li>
+      <li><button type="button" data-try="Medicare">Medicare</button></li>
+      <li><button type="button" data-try="after the hospital">after the hospital</button></li>
+      <li><button type="button" data-try="oxygen">oxygen</button></li>
+    </ul>
+  </div>
+  <p id="article-search-status" class="search-status" role="status" aria-live="polite"></p>
+  <ol id="article-search-results" class="search-results" hidden></ol>
+</section>
+
+<div class="share-tray no-print no-narrate" data-share-tray role="region" aria-label="Share list" hidden>
+  <p data-tray-count></p>
+  <span class="visually-hidden" aria-live="polite" data-tray-live></span>
+  <button type="button" class="btn btn-primary btn-small" data-tray-share>Share by text or email</button>
+  <button type="button" class="btn btn-secondary btn-small" data-tray-clear>Clear list</button>
+</div>
+
+<div class="library-section" data-article-browse>
   <h2>Articles</h2>
   <p class="section-note">Longer reads from Dr. Russ L'HommeDieu, DPT, on the real decisions families face at home.</p>
   <div class="card-grid">
@@ -2165,5 +2224,7 @@
 
 <script src="/assets/js/main.js" defer></script>
 <script src="/assets/js/narrate.js" defer></script>
+<script src="/assets/js/share.js" defer></script>
+<script src="/assets/js/article-search.js" defer></script>
 </body>
 </html>
