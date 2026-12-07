@@ -42,7 +42,8 @@ function longDate(iso) {
 
 // ---- Minimal Markdown for the article files: headings, paragraphs,
 // bullet and numbered lists, pipe tables, **bold**, *italic*, [links](url),
-// and a YouTube embed on its own line: {{youtube:VIDEO_ID|Caption}}.
+// and a YouTube embed on its own line: {{youtube:VIDEO_ID|Caption}}
+// (or Vimeo: {{vimeo:NUMERIC_ID|Caption}}).
 function inline(text) {
   let s = esc(text)
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, href) => {
@@ -71,6 +72,14 @@ function mdToHtml(md) {
       out.push(`<figure class="article-video">
   <div class="article-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(label)}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
   <figcaption>${esc(label)}. <a href="https://www.youtube.com/watch?v=${id}" rel="noopener">Watch on YouTube</a></figcaption>
+</figure>`)
+      i++; continue
+    }
+    if ((m = line.trim().match(/^\{\{vimeo:(\d{6,12})\|([^}]+)\}\}$/))) {
+      const [, id, label] = m
+      out.push(`<figure class="article-video">
+  <div class="article-video-frame"><iframe src="https://player.vimeo.com/video/${id}?dnt=1" title="${esc(label)}" loading="lazy" allow="fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  <figcaption>${esc(label)}. <a href="https://vimeo.com/${id}" rel="noopener">Watch on Vimeo</a></figcaption>
 </figure>`)
       i++; continue
     }
