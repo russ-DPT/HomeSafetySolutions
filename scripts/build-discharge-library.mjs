@@ -127,15 +127,6 @@ const main = `<main id="main" tabindex="-1" data-dl>
           <button type="submit" class="btn btn-primary"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</button>
         </div>
       </form>
-      <div class="dl-quick">
-        <div class="dl-quick-head">
-          <label for="dl-role">Quick picks for</label>
-          <select id="dl-role" name="role">
-${roleOptions}
-          </select>
-        </div>
-        <ul class="dl-chips" data-quick aria-label="Quick picks"></ul>
-      </div>
     </div>
   </div>
 
@@ -160,6 +151,15 @@ ${roleOptions}
 
   <div class="dl-browse">
     <aside class="dl-filters" aria-labelledby="dl-filters-h">
+      <div class="dl-quick">
+        <div class="dl-quick-head">
+          <label for="dl-role">Quick picks for</label>
+          <select id="dl-role" name="role">
+${roleOptions}
+          </select>
+        </div>
+        <ul class="dl-chips" data-quick aria-label="Quick picks"></ul>
+      </div>
       <button type="button" class="btn btn-secondary dl-filters-toggle" data-filters-toggle aria-expanded="false" aria-controls="dl-filter-panel">Filter by need <span data-filter-count></span></button>
       <div class="dl-filter-panel" id="dl-filter-panel">
         <div class="dl-filters-head">
