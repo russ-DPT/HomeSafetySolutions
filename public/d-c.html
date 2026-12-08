@@ -201,114 +201,130 @@
   </div>
 </header>
 
-<main id="main" tabindex="-1">
-<section class="page-head dl-head"><div class="wrap">
-  <p class="breadcrumb"><a href="/">Home</a> / <a href="/for-professionals">For professionals</a> / Discharge article library</p>
-  <div class="stripe-rule" aria-hidden="true"></div>
-  <h1>Discharge article library</h1>
-  <p class="lede">For physical and occupational therapists, social workers, nurses and discharge planners. Find plain-language articles for what your patient is going home to, build a packet, and send it by text or email in under a minute.</p>
-  <ul class="dl-promises" aria-label="How the library works">
-    <li><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#i-check"></use></svg>62 articles, all written by a licensed physical therapist</li>
-    <li><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#i-check"></use></svg>No patient information is sent to or stored by this site</li>
-    <li><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#i-check"></use></svg>Every article has a printable PDF for patients without a phone</li>
-  </ul>
-</div></section>
-
-<section class="page-body dl-body"><div class="wrap dl-layout">
-
-  <div class="dl-finder no-narrate" data-dl>
-    <section class="dl-panel" aria-labelledby="dl-find-h">
-      <h2 id="dl-find-h">Find articles for your patient</h2>
-
-      <fieldset class="dl-roles">
-        <legend>Your discipline <span class="dl-optional">(sorts the needs you use most to the top)</span></legend>
-        <div class="dl-role-row">
-          <label class="dl-role"><input type="radio" name="dl-role" value="all" checked><span>Any discipline</span></label>
-          <label class="dl-role"><input type="radio" name="dl-role" value="pt"><span>Physical therapy</span></label>
-          <label class="dl-role"><input type="radio" name="dl-role" value="ot"><span>Occupational therapy</span></label>
-          <label class="dl-role"><input type="radio" name="dl-role" value="sw"><span>Social work</span></label>
-          <label class="dl-role"><input type="radio" name="dl-role" value="nurse"><span>Nursing</span></label>
-          <label class="dl-role"><input type="radio" name="dl-role" value="dcp"><span>Discharge planning</span></label>
-        </div>
-      </fieldset>
-
+<main id="main" tabindex="-1" data-dl>
+<section class="page-head dl-head"><div class="wrap dl-head-grid">
+  <div class="dl-head-text">
+    <p class="breadcrumb"><a href="/">Home</a> / <a href="/for-professionals">For professionals</a> / Discharge article library</p>
+    <div class="stripe-rule" aria-hidden="true"></div>
+    <div class="dl-title-row"><h1>Discharge article library</h1></div>
+    <p class="lede">62 plain-language articles for PTs, OTs, social workers, nurses and D/C planners to send at discharge. Nothing about your patient is sent or stored.</p>
+    <div class="dl-find no-narrate">
       <form class="dl-search" role="search" action="/articles" method="get">
-        <label for="dl-q">Search by diagnosis, equipment or concern</label>
+        <div class="dl-search-label"><label for="dl-q">Search by diagnosis, equipment or concern</label><span class="dl-hint" id="dl-q-hint">Clinical shorthand works: CVA, BPPV, O2, FWW</span></div>
         <div class="search-row">
-          <input id="dl-q" name="q" type="search" autocomplete="off" spellcheck="false" maxlength="120" placeholder="For example: THR, rollator, COPD, lives alone" aria-describedby="dl-q-hint">
+          <input id="dl-q" name="q" type="search" autocomplete="off" spellcheck="false" maxlength="120" placeholder="THR, CVA, rollator, COPD, lives alone..." aria-describedby="dl-q-hint">
           <button type="submit" class="btn btn-primary"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</button>
         </div>
-        <p class="dl-hint" id="dl-q-hint">Clinical shorthand works too: CVA, BPPV, O2, FWW, polypharmacy.</p>
       </form>
-
-      <div class="dl-needs" role="group" aria-labelledby="dl-needs-h">
-        <div class="dl-needs-head">
-          <p id="dl-needs-h" class="dl-needs-title">What does the patient need? <span class="dl-optional">Pick one or more.</span></p>
-          <button type="button" class="link-button" data-clear-needs hidden>Clear choices</button>
+      <div class="dl-quick">
+        <div class="dl-quick-head">
+          <label for="dl-role">Quick picks for</label>
+          <select id="dl-role" name="role">
+            <option value="all">Any discipline</option>
+            <option value="pt">Physical therapy</option>
+            <option value="ot">Occupational therapy</option>
+            <option value="sw">Social work</option>
+            <option value="nurse">Nursing</option>
+            <option value="dcp">Discharge planning</option>
+          </select>
         </div>
-        <div class="dl-group" data-group="condition">
-          <p class="dl-group-label" id="dl-g-condition">Diagnosis or reason for the stay</p>
-          <ul class="dl-chips" aria-labelledby="dl-g-condition">
-            <li><button type="button" class="dl-chip" data-need="hip-fracture" aria-pressed="false">Hip fracture <span class="dl-chip-count">8</span><span class="visually-hidden"> articles</span></button></li>
-            <li><button type="button" class="dl-chip" data-need="stroke" aria-pressed="false">Stroke <span class="dl-chip-count">7</span><span class="visually-hidden"> articles</span></button></li>
-            <li><button type="button" class="dl-chip" data-need="parkinsons" aria-pressed="false">Parkinson's disease <span class="dl-chip-count">6</span><span class="visually-hidden"> articles</span></button></li>
-            <li><button type="button" class="dl-chip" data-need="dementia" aria-pressed="false">Dementia or memory loss <span class="dl-chip-count">7</span><span class="visually-hidden"> articles</span></button></li>
-            <li><button type="button" class="dl-chip" data-need="recent-fall" aria-pressed="false">Admitted after a fall <span class="dl-chip-count">8</span><span class="visually-hidden"> articles</span></button></li>
-            <li><button type="button" class="dl-chip" data-need="oxygen" aria-pressed="false">New on home oxygen <span class="dl-chip-count">4</span><span class="visually-hidden"> articles</span></button></li>
-            <li><button type="button" class="dl-chip" data-need="low-vision" aria-pressed="false">Low vision <span class="dl-chip-count">4</span><span class="visually-hidden"> articles</span></button></li>
-            <li><button type="button" class="dl-chip" data-need="hearing" aria-pressed="false">Hearing loss <span class="dl-chip-count">1</span><span class="visually-hidden"> articles</span></button></li>
-          </ul>
-        </div>
-        <div class="dl-group" data-group="mobility">
-          <p class="dl-group-label" id="dl-g-mobility">Mobility and equipment</p>
-          <ul class="dl-chips" aria-labelledby="dl-g-mobility">
-            <li><button type="button" class="dl-chip" data-need="walker" aria-pressed="false">New walker or cane <span class="dl-chip-count">6</span><span class="visually-hidden"> articles</span></button></li>
-            <li><button type="button" class="dl-chip" data-need="wheelchair" aria-pressed="false">Wheelchair <span class="dl-chip-count">5</span><span class="visually-hidden"> articles</span></button></li>
-            <li><button type="button" class="dl-chip" data-need="car" aria-pressed="false">Getting in and out of the car <span class="dl-chip-count">2</span><span class="visually-hidden"> articles</span></button></li>
-            <li><button type="button" class="dl-chip" data-need="stairs" aria-pressed="false">Stairs or entry steps <span class="dl-chip-count">5</span><span class="visually-hidden"> articles</span></button></li>
-          </ul>
-        </div>
-        <div class="dl-group" data-group="home">
-          <p class="dl-group-label" id="dl-g-home">Setting up the home</p>
-          <ul class="dl-chips" aria-labelledby="dl-g-home">
-            <li><button type="button" class="dl-chip" data-need="home-ready" aria-pressed="false">Getting the house ready <span class="dl-chip-count">5</span><span class="visually-hidden"> articles</span></button></li>
-            <li><button type="button" class="dl-chip" data-need="bathroom" aria-pressed="false">Bathroom and toileting <span class="dl-chip-count">5</span><span class="visually-hidden"> articles</span></button></li>
-            <li><button type="button" class="dl-chip" data-need="night" aria-pressed="false">Nights and the bedroom <span class="dl-chip-count">5</span><span class="visually-hidden"> articles</span></button></li>
-            <li><button type="button" class="dl-chip" data-need="kitchen" aria-pressed="false">Kitchen and reaching <span class="dl-chip-count">2</span><span class="visually-hidden"> articles</span></button></li>
-            <li><button type="button" class="dl-chip" data-need="floors" aria-pressed="false">Rugs, floors and pets <span class="dl-chip-count">3</span><span class="visually-hidden"> articles</span></button></li>
-            <li><button type="button" class="dl-chip" data-need="living-alone" aria-pressed="false">Lives alone <span class="dl-chip-count">7</span><span class="visually-hidden"> articles</span></button></li>
-            <li><button type="button" class="dl-chip" data-need="hurricane" aria-pressed="false">Storms and power outages <span class="dl-chip-count">2</span><span class="visually-hidden"> articles</span></button></li>
-          </ul>
-        </div>
-        <div class="dl-group" data-group="health">
-          <p class="dl-group-label" id="dl-g-health">Health and medicines</p>
-          <ul class="dl-chips" aria-labelledby="dl-g-health">
-            <li><button type="button" class="dl-chip" data-need="medications" aria-pressed="false">Medicine changes <span class="dl-chip-count">4</span><span class="visually-hidden"> articles</span></button></li>
-            <li><button type="button" class="dl-chip" data-need="dizziness" aria-pressed="false">Dizziness or vertigo <span class="dl-chip-count">4</span><span class="visually-hidden"> articles</span></button></li>
-            <li><button type="button" class="dl-chip" data-need="bladder" aria-pressed="false">Bladder urgency <span class="dl-chip-count">3</span><span class="visually-hidden"> articles</span></button></li>
-            <li><button type="button" class="dl-chip" data-need="bones" aria-pressed="false">Bone health <span class="dl-chip-count">3</span><span class="visually-hidden"> articles</span></button></li>
-            <li><button type="button" class="dl-chip" data-need="feet" aria-pressed="false">Feet, shoes and neuropathy <span class="dl-chip-count">1</span><span class="visually-hidden"> articles</span></button></li>
-            <li><button type="button" class="dl-chip" data-need="exercise" aria-pressed="false">Exercise and therapy after discharge <span class="dl-chip-count">5</span><span class="visually-hidden"> articles</span></button></li>
-            <li><button type="button" class="dl-chip" data-need="fear" aria-pressed="false">Fear of falling <span class="dl-chip-count">3</span><span class="visually-hidden"> articles</span></button></li>
-          </ul>
-        </div>
-        <div class="dl-group" data-group="support">
-          <p class="dl-group-label" id="dl-g-support">Family, support and cost</p>
-          <ul class="dl-chips" aria-labelledby="dl-g-support">
-            <li><button type="button" class="dl-chip" data-need="caregiver" aria-pressed="false">Family caregiver support <span class="dl-chip-count">8</span><span class="visually-hidden"> articles</span></button></li>
-            <li><button type="button" class="dl-chip" data-need="paying" aria-pressed="false">Paying for equipment or changes <span class="dl-chip-count">5</span><span class="visually-hidden"> articles</span></button></li>
-            <li><button type="button" class="dl-chip" data-need="long-term" aria-pressed="false">Longer-term care options <span class="dl-chip-count">5</span><span class="visually-hidden"> articles</span></button></li>
-            <li><button type="button" class="dl-chip" data-need="veterans" aria-pressed="false">Veterans <span class="dl-chip-count">2</span><span class="visually-hidden"> articles</span></button></li>
-          </ul>
-        </div>
+        <ul class="dl-chips" data-quick aria-label="Quick picks"></ul>
       </div>
-    </section>
+    </div>
+  </div>
+
+  <aside class="dl-packet no-narrate" id="packet" aria-labelledby="dl-packet-h" data-packet>
+    <div class="dl-packet-inner">
+      <p class="dl-packet-eyebrow">Discharge packet</p>
+      <h2 id="dl-packet-h" tabindex="-1" data-packet-count>Build your packet</h2>
+      <p class="dl-packet-empty" data-packet-empty>Choose <strong>Add to packet</strong> on any article below, or start from a <a href="#starters">ready-made packet</a>.</p>
+      <ol class="dl-packet-list" data-packet-list></ol>
+      <div class="dl-packet-actions" data-packet-actions hidden>
+        <button type="button" class="btn btn-primary" data-packet-send><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#i-share"></use></svg>Send by text or email</button>
+        <button type="button" class="btn btn-secondary btn-small" data-packet-print><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#i-print"></use></svg>Print the list</button>
+        <button type="button" class="link-button" data-packet-clear>Clear packet</button>
+      </div>
+      <span class="visually-hidden" aria-live="polite" data-packet-live></span>
+      <p class="dl-packet-privacy">Your own messaging or email app sends it. We never see the patient's number, address or name. The packet is kept only in this browser tab.</p>
+    </div>
+  </aside>
+</div></section>
+
+<section class="page-body dl-body"><div class="wrap dl-finder no-narrate">
+
+  <div class="dl-browse">
+    <aside class="dl-filters" aria-labelledby="dl-filters-h">
+      <button type="button" class="btn btn-secondary dl-filters-toggle" data-filters-toggle aria-expanded="false" aria-controls="dl-filter-panel">Filter by need <span data-filter-count></span></button>
+      <div class="dl-filter-panel" id="dl-filter-panel">
+        <div class="dl-filters-head">
+          <h2 id="dl-filters-h">Filter by need</h2>
+          <button type="button" class="link-button" data-clear-needs hidden>Clear all</button>
+        </div>
+        <p class="dl-filters-note">Shows articles that cover any need you tick.</p>
+          <fieldset class="dl-fgroup">
+            <legend>Diagnosis or reason for the stay</legend>
+            <ul>
+              <li><label class="dl-check"><input type="checkbox" data-need="hip-fracture" value="hip-fracture"><span class="dl-check-label">Hip fracture</span><span class="dl-check-count">8<span class="visually-hidden"> articles</span></span></label></li>
+              <li><label class="dl-check"><input type="checkbox" data-need="stroke" value="stroke"><span class="dl-check-label">Stroke</span><span class="dl-check-count">7<span class="visually-hidden"> articles</span></span></label></li>
+              <li><label class="dl-check"><input type="checkbox" data-need="parkinsons" value="parkinsons"><span class="dl-check-label">Parkinson's disease</span><span class="dl-check-count">6<span class="visually-hidden"> articles</span></span></label></li>
+              <li><label class="dl-check"><input type="checkbox" data-need="dementia" value="dementia"><span class="dl-check-label">Dementia or memory loss</span><span class="dl-check-count">7<span class="visually-hidden"> articles</span></span></label></li>
+              <li><label class="dl-check"><input type="checkbox" data-need="recent-fall" value="recent-fall"><span class="dl-check-label">Admitted after a fall</span><span class="dl-check-count">8<span class="visually-hidden"> articles</span></span></label></li>
+              <li><label class="dl-check"><input type="checkbox" data-need="oxygen" value="oxygen"><span class="dl-check-label">New on home oxygen</span><span class="dl-check-count">4<span class="visually-hidden"> articles</span></span></label></li>
+              <li><label class="dl-check"><input type="checkbox" data-need="low-vision" value="low-vision"><span class="dl-check-label">Low vision</span><span class="dl-check-count">4<span class="visually-hidden"> articles</span></span></label></li>
+              <li><label class="dl-check"><input type="checkbox" data-need="hearing" value="hearing"><span class="dl-check-label">Hearing loss</span><span class="dl-check-count">1<span class="visually-hidden"> articles</span></span></label></li>
+            </ul>
+          </fieldset>
+          <fieldset class="dl-fgroup">
+            <legend>Mobility and equipment</legend>
+            <ul>
+              <li><label class="dl-check"><input type="checkbox" data-need="walker" value="walker"><span class="dl-check-label">New walker or cane</span><span class="dl-check-count">6<span class="visually-hidden"> articles</span></span></label></li>
+              <li><label class="dl-check"><input type="checkbox" data-need="wheelchair" value="wheelchair"><span class="dl-check-label">Wheelchair</span><span class="dl-check-count">5<span class="visually-hidden"> articles</span></span></label></li>
+              <li><label class="dl-check"><input type="checkbox" data-need="car" value="car"><span class="dl-check-label">Getting in and out of the car</span><span class="dl-check-count">2<span class="visually-hidden"> articles</span></span></label></li>
+              <li><label class="dl-check"><input type="checkbox" data-need="stairs" value="stairs"><span class="dl-check-label">Stairs or entry steps</span><span class="dl-check-count">5<span class="visually-hidden"> articles</span></span></label></li>
+            </ul>
+          </fieldset>
+          <fieldset class="dl-fgroup">
+            <legend>Setting up the home</legend>
+            <ul>
+              <li><label class="dl-check"><input type="checkbox" data-need="home-ready" value="home-ready"><span class="dl-check-label">Getting the house ready</span><span class="dl-check-count">5<span class="visually-hidden"> articles</span></span></label></li>
+              <li><label class="dl-check"><input type="checkbox" data-need="bathroom" value="bathroom"><span class="dl-check-label">Bathroom and toileting</span><span class="dl-check-count">5<span class="visually-hidden"> articles</span></span></label></li>
+              <li><label class="dl-check"><input type="checkbox" data-need="night" value="night"><span class="dl-check-label">Nights and the bedroom</span><span class="dl-check-count">5<span class="visually-hidden"> articles</span></span></label></li>
+              <li><label class="dl-check"><input type="checkbox" data-need="kitchen" value="kitchen"><span class="dl-check-label">Kitchen and reaching</span><span class="dl-check-count">2<span class="visually-hidden"> articles</span></span></label></li>
+              <li><label class="dl-check"><input type="checkbox" data-need="floors" value="floors"><span class="dl-check-label">Rugs, floors and pets</span><span class="dl-check-count">3<span class="visually-hidden"> articles</span></span></label></li>
+              <li><label class="dl-check"><input type="checkbox" data-need="living-alone" value="living-alone"><span class="dl-check-label">Lives alone</span><span class="dl-check-count">7<span class="visually-hidden"> articles</span></span></label></li>
+              <li><label class="dl-check"><input type="checkbox" data-need="hurricane" value="hurricane"><span class="dl-check-label">Storms and power outages</span><span class="dl-check-count">2<span class="visually-hidden"> articles</span></span></label></li>
+            </ul>
+          </fieldset>
+          <fieldset class="dl-fgroup">
+            <legend>Health and medicines</legend>
+            <ul>
+              <li><label class="dl-check"><input type="checkbox" data-need="medications" value="medications"><span class="dl-check-label">Medicine changes</span><span class="dl-check-count">4<span class="visually-hidden"> articles</span></span></label></li>
+              <li><label class="dl-check"><input type="checkbox" data-need="dizziness" value="dizziness"><span class="dl-check-label">Dizziness or vertigo</span><span class="dl-check-count">4<span class="visually-hidden"> articles</span></span></label></li>
+              <li><label class="dl-check"><input type="checkbox" data-need="bladder" value="bladder"><span class="dl-check-label">Bladder urgency</span><span class="dl-check-count">3<span class="visually-hidden"> articles</span></span></label></li>
+              <li><label class="dl-check"><input type="checkbox" data-need="bones" value="bones"><span class="dl-check-label">Bone health</span><span class="dl-check-count">3<span class="visually-hidden"> articles</span></span></label></li>
+              <li><label class="dl-check"><input type="checkbox" data-need="feet" value="feet"><span class="dl-check-label">Feet, shoes and neuropathy</span><span class="dl-check-count">1<span class="visually-hidden"> articles</span></span></label></li>
+              <li><label class="dl-check"><input type="checkbox" data-need="exercise" value="exercise"><span class="dl-check-label">Exercise and therapy after discharge</span><span class="dl-check-count">5<span class="visually-hidden"> articles</span></span></label></li>
+              <li><label class="dl-check"><input type="checkbox" data-need="fear" value="fear"><span class="dl-check-label">Fear of falling</span><span class="dl-check-count">3<span class="visually-hidden"> articles</span></span></label></li>
+            </ul>
+          </fieldset>
+          <fieldset class="dl-fgroup">
+            <legend>Family, support and cost</legend>
+            <ul>
+              <li><label class="dl-check"><input type="checkbox" data-need="caregiver" value="caregiver"><span class="dl-check-label">Family caregiver support</span><span class="dl-check-count">8<span class="visually-hidden"> articles</span></span></label></li>
+              <li><label class="dl-check"><input type="checkbox" data-need="paying" value="paying"><span class="dl-check-label">Paying for equipment or changes</span><span class="dl-check-count">5<span class="visually-hidden"> articles</span></span></label></li>
+              <li><label class="dl-check"><input type="checkbox" data-need="long-term" value="long-term"><span class="dl-check-label">Longer-term care options</span><span class="dl-check-count">5<span class="visually-hidden"> articles</span></span></label></li>
+              <li><label class="dl-check"><input type="checkbox" data-need="veterans" value="veterans"><span class="dl-check-label">Veterans</span><span class="dl-check-count">2<span class="visually-hidden"> articles</span></span></label></li>
+            </ul>
+          </fieldset>
+      </div>
+    </aside>
 
     <section class="dl-results-wrap" aria-labelledby="dl-results-h">
       <div class="dl-results-head">
         <h2 id="dl-results-h" data-results-title>Often shared at discharge</h2>
         <button type="button" class="btn btn-secondary btn-small" data-show-all>Show all 62 articles</button>
       </div>
+      <ul class="dl-active" data-active aria-label="Active filters" hidden></ul>
       <p class="dl-status" id="dl-status" role="status" aria-live="polite"></p>
       <ol class="dl-results" data-results>
       <li class="dl-card" data-slug="doorbell-at-the-bedside" data-needs="dementia night living-alone" data-text="a doorbell at the bedside: remote caregiving that starts with a button a battery video doorbell on a bedside stand can work as a one-button call system for an older parent living alone. why it works, how to set it up, and where it falls short. how a bedside video doorbell can serve as a simple remote caregiving call button for an older adult living alone: why it works, setup steps, and its real limits. remote caregiving equipment and technology dementia or memory loss nights and the bedroom lives alone">
@@ -1128,11 +1144,12 @@
         <ol class="dl-more-list" data-more-list></ol>
       </details>
     </section>
+  </div>
 
-    <section class="dl-starters-wrap" aria-labelledby="dl-starters-h">
-      <h2 id="dl-starters-h">Starter packets</h2>
-      <p class="section-note">Ready-made sets for the discharges you see most. Add one, then remove or add articles to fit your patient.</p>
-      <ul class="dl-starters">
+  <section class="dl-starters-wrap" id="starters" aria-labelledby="dl-starters-h">
+    <h2 id="dl-starters-h">Ready-made packets</h2>
+    <p class="section-note">Sets for the discharges you see most. Add one, then remove or add articles to fit your patient.</p>
+    <ul class="dl-starters">
       <li class="dl-starter" data-roles="pt ot dcp nurse">
         <h3>Home after a hip fracture</h3>
         <p>Patients going home after hip surgery and their families.</p>
@@ -1203,25 +1220,8 @@
         </ol>
         <button type="button" class="btn btn-secondary btn-small" data-starter="house-ready-before-hospital-discharge medical-alert-fall-detection doorbell-at-the-bedside prevent-falls-at-night check-on-parent-safety-from-another-state">Add all 5 to packet<span class="visually-hidden">: Going home to live alone</span></button>
       </li>
-      </ul>
-    </section>
-  </div>
-
-  <aside class="dl-packet no-narrate" id="packet" aria-labelledby="dl-packet-h" data-packet>
-    <div class="dl-packet-inner">
-      <p class="dl-packet-eyebrow">Discharge packet</p>
-      <h2 id="dl-packet-h" tabindex="-1" data-packet-count>No articles yet</h2>
-      <p class="dl-packet-empty" data-packet-empty>Choose <strong>Add to packet</strong> on any article, or add a starter packet.</p>
-      <ol class="dl-packet-list" data-packet-list></ol>
-      <div class="dl-packet-actions" data-packet-actions hidden>
-        <button type="button" class="btn btn-primary" data-packet-send><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#i-share"></use></svg>Send by text or email</button>
-        <button type="button" class="btn btn-secondary btn-small" data-packet-print><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#i-print"></use></svg>Print the list</button>
-        <button type="button" class="link-button" data-packet-clear>Clear packet</button>
-      </div>
-      <span class="visually-hidden" aria-live="polite" data-packet-live></span>
-      <p class="dl-packet-privacy">Your own messaging or email app sends the packet. We never see the patient's number, address or name. The packet is kept only in this browser tab.</p>
-    </div>
-  </aside>
+    </ul>
+  </section>
 
   <div class="dl-mini no-print no-narrate" data-packet-mini hidden>
     <a href="#packet" data-mini-count>Packet: 0 articles</a>

@@ -23,7 +23,12 @@
   const moreSummary = $("[data-more-summary]")
   const input = $("#dl-q")
   const clearNeeds = $("[data-clear-needs]")
-  const needsBox = $(".dl-needs")
+  const quick = $("[data-quick]")
+  const active = $("[data-active]")
+  const roleSelect = $("#dl-role")
+  const filterCount = $("[data-filter-count]")
+  const filtersToggle = $("[data-filters-toggle]")
+  const filterPanel = $("#dl-filter-panel")
 
   const state = { role: "all", needs: new Set(), q: "", all: false }
   let packet = []
@@ -62,23 +67,10 @@
     return score
   }
 
-  // ---------- role chips: copies of the role's most-used needs at the top
+  // ---------- quick picks: the chosen discipline's most-used needs
   function renderRoleGroup() {
     const role = roleOf(state.role)
-    let group = $('[data-group="role"]', needsBox)
-    if (!group) {
-      group = el("div", "dl-group dl-group-role")
-      group.dataset.group = "role"
-      const label = el("p", "dl-group-label")
-      label.id = "dl-g-role"
-      const ul = el("ul", "dl-chips")
-      ul.setAttribute("aria-labelledby", "dl-g-role")
-      group.append(label, ul)
-      $(".dl-needs-head", needsBox).after(group)
-    }
-    $(".dl-group-label", group).textContent = role.id === "all" ? "Most used at discharge" : `Most used in ${role.label.toLowerCase()}`
-    const ul = $("ul", group)
-    ul.replaceChildren(...role.needs.map((id) => {
+    quick.replaceChildren(...role.needs.map((id) => {
       const li = el("li")
       const b = el("button", "dl-chip")
       b.type = "button"
@@ -93,8 +85,29 @@
   }
 
   function syncChips() {
-    $$(".dl-chip", needsBox).forEach((b) => b.setAttribute("aria-pressed", String(state.needs.has(b.dataset.need))))
+    $$(".dl-chip", root).forEach((b) => b.setAttribute("aria-pressed", String(state.needs.has(b.dataset.need))))
+    $$("input[data-need]", root).forEach((c) => { c.checked = state.needs.has(c.value) })
     clearNeeds.hidden = state.needs.size === 0
+    filterCount.textContent = state.needs.size ? `(${state.needs.size} on)` : ""
+  }
+
+  const xIcon = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'
+  function renderActive(q, selected) {
+    const pills = selected.map((id) => ({ id, label: D.needs[id].label }))
+    if (q) pills.push({ id: "", label: `"${q}"` })
+    active.replaceChildren(...pills.map((p) => {
+      const li = el("li")
+      const b = el("button", "dl-pill")
+      b.type = "button"
+      if (p.id) b.dataset.unneed = p.id
+      else b.dataset.unq = ""
+      b.append(p.label)
+      b.insertAdjacentHTML("beforeend", xIcon)
+      b.append(el("span", "visually-hidden", ` (remove ${p.id ? "filter" : "search"})`))
+      li.append(b)
+      return li
+    }))
+    active.hidden = pills.length === 0 || state.all
   }
 
   // ---------- results
@@ -131,6 +144,7 @@
     }
 
     title.textContent = heading
+    renderActive(q, selected)
     showAllBtn.textContent = state.all ? "Back to my results" : `Show all ${order.length} articles`
     const shown = new Set(list)
     for (const [slug, li] of cards) {
@@ -200,6 +214,14 @@
   const packetLive = $("[data-packet-live]")
   const mini = $("[data-packet-mini]")
 
+  // The packet lives in the page header; the mini bar takes over once it
+  // scrolls out of view so Send is always one tap away.
+  let packetVisible = true
+  const syncMini = () => { mini.hidden = packet.length === 0 || packetVisible }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => { packetVisible = e.isIntersecting; syncMini() }).observe($("[data-packet]"))
+  }
+
   function save() { try { sessionStorage.setItem(KEY, JSON.stringify(packet)) } catch {} }
 
   function add(slug) {
@@ -221,7 +243,7 @@
 
   function renderPacket(announce) {
     const n = packet.length
-    $("[data-packet-count]").textContent = n ? `${n} ${n === 1 ? "article" : "articles"} ready to send` : "No articles yet"
+    $("[data-packet-count]").textContent = n ? `${n} ${n === 1 ? "article" : "articles"} ready to send` : "Build your packet"
     $("[data-packet-empty]").hidden = n > 0
     $("[data-packet-actions]").hidden = n === 0
     packetList.replaceChildren(...packet.map((p) => {
@@ -239,7 +261,7 @@
       li.append(a, x)
       return li
     }))
-    mini.hidden = n === 0
+    syncMini()
     $("[data-mini-count]").textContent = `Packet: ${n} ${n === 1 ? "article" : "articles"}`
     if (announce) packetLive.textContent = announce
     syncAddButtons()
@@ -286,23 +308,35 @@
   }
 
   // ---------- events
-  $$('input[name="dl-role"]').forEach((r) => r.addEventListener("change", () => {
-    state.role = r.value
+  roleSelect.addEventListener("change", () => {
+    state.role = roleSelect.value
     state.all = false
     renderRoleGroup()
     syncChips()
     update()
-  }))
+  })
 
-  needsBox.addEventListener("click", (e) => {
-    const chip = e.target.closest(".dl-chip")
-    if (!chip) return
-    const id = chip.dataset.need
-    if (state.needs.has(id)) state.needs.delete(id)
-    else state.needs.add(id)
+  const toggleNeed = (id, on) => {
+    if (on) state.needs.add(id)
+    else state.needs.delete(id)
     state.all = false
     syncChips()
     update()
+  }
+  root.addEventListener("click", (e) => {
+    const chip = e.target.closest(".dl-chip")
+    if (chip) { toggleNeed(chip.dataset.need, !state.needs.has(chip.dataset.need)); return }
+    const pill = e.target.closest("[data-unneed]")
+    if (pill) { toggleNeed(pill.dataset.unneed, false); input.focus(); return }
+    if (e.target.closest("[data-unq]")) { input.value = ""; state.q = ""; update(); input.focus() }
+  })
+  root.addEventListener("change", (e) => {
+    if (e.target.matches("input[data-need]")) toggleNeed(e.target.value, e.target.checked)
+  })
+  filtersToggle.addEventListener("click", () => {
+    const open = filtersToggle.getAttribute("aria-expanded") !== "true"
+    filtersToggle.setAttribute("aria-expanded", String(open))
+    filterPanel.classList.toggle("is-open", open)
   })
   clearNeeds.addEventListener("click", () => {
     state.needs.clear()
@@ -438,9 +472,8 @@
   const roleParam = params.get("role")
   if (roleParam && D.roles.some((r) => r.id === roleParam)) {
     state.role = roleParam
-    const radio = $(`input[name="dl-role"][value="${roleParam}"]`)
-    if (radio) radio.checked = true
   }
+  roleSelect.value = state.role
   for (const id of (params.get("need") || "").split(",")) if (D.needs[id]) state.needs.add(id)
   if (params.get("q")) { state.q = params.get("q").slice(0, 120); input.value = state.q }
   renderRoleGroup()
