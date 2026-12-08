@@ -4,14 +4,14 @@
 // stored by this site.
 (function () {
   const SITE = /(^|\.)homesafety\.solutions$/.test(location.hostname) ? location.origin : "https://www.homesafety.solutions"
-  let dialog, items = []
+  let dialog, items = [], options = {}
 
   const abs = (url) => new URL(url, SITE).href
 
   function message(note) {
     const lines = []
     if (note.trim()) lines.push(note.trim(), "")
-    else lines.push(items.length > 1 ? "I thought these articles might help:" : "I thought this article might help:", "")
+    else lines.push(options.intro || (items.length > 1 ? "I thought these articles might help:" : "I thought this article might help:"), "")
     for (const it of items) {
       lines.push(it.title)
       lines.push(abs(it.url))
@@ -148,11 +148,17 @@
     if (window.va) window.va("event", { name: "Article shared", data: { channel, count: items.length } })
   }
 
-  function open(list, opener) {
+  // opts (all optional): title for the dialog heading, intro for the first line
+  // of the message when no note is typed, placeholder for the note box.
+  function open(list, opener, opts) {
     items = list.filter((x) => x && x.url && x.title)
     if (!items.length) return
+    options = opts || {}
     if (!dialog) build()
-    dialog.querySelector("#share-title").textContent = items.length > 1 ? `Share ${items.length} articles` : "Share this article"
+    dialog.querySelector("#share-title").textContent = options.title || (items.length > 1 ? `Share ${items.length} articles` : "Share this article")
+    const noteBox = dialog.querySelector("#share-note")
+    if (!noteBox.dataset.defaultPlaceholder) noteBox.dataset.defaultPlaceholder = noteBox.placeholder
+    noteBox.placeholder = options.placeholder || noteBox.dataset.defaultPlaceholder
     const ul = dialog.querySelector(".share-items")
     ul.replaceChildren(...items.map((it) => el("li", { text: it.title })))
     dialog.querySelector(".share-status").textContent = ""
