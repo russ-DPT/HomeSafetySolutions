@@ -6,7 +6,7 @@
     "dev": "next dev",
     "sync-links": "node scripts/sync-booking-links.mjs",
     "render-contractors": "node scripts/render-contractors.mjs",
-    "prebuild": "node scripts/sync-booking-links.mjs && node scripts/render-contractors.mjs && node scripts/build-article-pdfs.mjs && node scripts/build-articles.mjs",
+    "prebuild": "node scripts/sync-booking-links.mjs && node scripts/render-contractors.mjs && node scripts/build-article-pdfs.mjs && node scripts/build-articles.mjs && node scripts/build-discharge-library.mjs",
     "build": "next build",
     "start": "next start"
   },
