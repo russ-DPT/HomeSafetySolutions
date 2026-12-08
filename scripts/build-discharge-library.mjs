@@ -1,4 +1,4 @@
-// Builds public/discharge-library.html: the article library clinicians use to
+// Builds public/resources-discharge.html (served at /resources/discharge): the article library clinicians use to
 // pick articles for a patient going home and send them as a packet.
 // Runs in "prebuild" after build-articles.mjs (it reads the PDF manifest).
 //
@@ -18,7 +18,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..")
 const PUB = join(ROOT, "public")
 const CONTENT = join(ROOT, "content")
 const SITE = "https://www.homesafety.solutions"
-const SLUG = "discharge-library"
+const SLUG = "resources/discharge"
+const FILE = "resources-discharge"
 const TITLE = "Discharge Article Library for Clinicians | Home Safety Solutions"
 const DESC = "For PTs, OTs, social workers, nurses and discharge planners: find plain-language home safety articles by patient need and send a packet by text or email."
 
@@ -266,7 +267,7 @@ let head = tpl.slice(0, headEnd)
   .replace('"name": "For referral sources",', '"name": "Discharge article library",')
 let foot = tpl.slice(footStart)
 foot = foot.replace('<script src="/assets/js/narrate.js" defer></script>', '<script src="/assets/js/narrate.js" defer></script>\n<script src="/assets/js/share.js" defer></script>\n<script src="/assets/js/discharge-library.js" defer></script>')
-writeFileSync(join(PUB, `${SLUG}.html`), head + main + foot)
+writeFileSync(join(PUB, `${FILE}.html`), head + main + foot)
 
 // ---- sitemap.xml
 const smPath = join(PUB, "sitemap.xml")

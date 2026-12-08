@@ -33,6 +33,10 @@ const nextConfig = {
       { source: "/caregivers.html", destination: "/for-family", permanent: true },
       { source: "/resources-pace", destination: "/resources/pace", permanent: true },
       { source: "/resources-pace.html", destination: "/resources/pace", permanent: true },
+      { source: "/discharge-library", destination: "/resources/discharge", permanent: true },
+      { source: "/discharge-library.html", destination: "/resources/discharge", permanent: true },
+      { source: "/resources-discharge", destination: "/resources/discharge", permanent: true },
+      { source: "/resources-discharge.html", destination: "/resources/discharge", permanent: true },
     ]
   },
   async rewrites() {
@@ -53,6 +57,7 @@ const nextConfig = {
       // Single-segment: every page HTML file lives at the top level of /public.
       afterFiles: [
         { source: "/resources/pace", destination: "/resources-pace.html" },
+        { source: "/resources/discharge", destination: "/resources-discharge.html" },
         { source: "/:path", destination: "/:path.html" },
       ],
     }

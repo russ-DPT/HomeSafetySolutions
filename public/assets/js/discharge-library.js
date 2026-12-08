@@ -1,4 +1,4 @@
-// Discharge article library (/discharge-library): filter articles by patient
+// Discharge article library (/resources/discharge): filter articles by patient
 // need, search in clinical or everyday words, build a packet and send it with
 // share.js. The packet uses the same session list as /articles, so articles
 // picked on either page travel together. Nothing about a patient is stored.

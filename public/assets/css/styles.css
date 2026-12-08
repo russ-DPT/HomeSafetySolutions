@@ -1154,7 +1154,7 @@ legend { font-weight: 700; font-size: 1.25rem; padding: 0 .4rem; color: var(--gu
 .share-privacy { margin: 0; font-size: .9rem; color: var(--ink-soft); }
 .article-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
 
-/* ---------- Discharge article library (/discharge-library) ----------
+/* ---------- Discharge article library (/resources/discharge) ----------
    Signature: the packet panel reads like a discharge sheet, topped with the
    safety-yellow stripe. Everything else stays quiet. */
 .dl-promises { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; font-size: 1.05rem; color: var(--ink); }

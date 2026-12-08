@@ -1,5 +1,5 @@
 {
-  "_about": "Curation for /discharge-library (built by scripts/build-discharge-library.mjs). needs[].slugs = articles that answer that need, best first. terms = extra words a clinician might type. roles[].needs = the needs that role reaches for most (shown first). packets = ready-made starter packets.",
+  "_about": "Curation for /resources/discharge (built by scripts/build-discharge-library.mjs). needs[].slugs = articles that answer that need, best first. terms = extra words a clinician might type. roles[].needs = the needs that role reaches for most (shown first). packets = ready-made starter packets.",
   "roles": [
     { "id": "all", "label": "Any discipline", "plural": "the care team", "needs": ["home-ready", "recent-fall", "walker", "bathroom", "medications", "living-alone", "paying", "caregiver"] },
     { "id": "pt", "label": "Physical therapy", "plural": "physical therapists", "needs": ["hip-fracture", "stroke", "recent-fall", "walker", "wheelchair", "stairs", "car", "exercise", "fear", "parkinsons"] },
