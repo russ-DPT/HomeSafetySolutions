@@ -1,4 +1,4 @@
-// Receives article topic ideas from the discharge library (/resources/discharge)
+// Receives article topic ideas from the discharge library (/d/c)
 // and emails them via Resend, using the same environment variables as the
 // contractor application:
 //   RESEND_API_KEY, NOTIFY_EMAIL, FROM_EMAIL
@@ -81,7 +81,7 @@ export async function POST(req: Request) {
     `Discipline: ${role || "(not given)"}`,
     `Email for a reply: ${email || "(not given)"}`,
     "",
-    "Sent from the discharge article library, homesafety.solutions/resources/discharge",
+    "Sent from the discharge article library, homesafety.solutions/d/c",
   ].join("\n")
 
   try {

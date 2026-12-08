@@ -18,8 +18,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..")
 const PUB = join(ROOT, "public")
 const CONTENT = join(ROOT, "content")
 const SITE = "https://www.homesafety.solutions"
-const SLUG = "resources/discharge"
-const FILE = "resources-discharge"
+const SLUG = "d/c"
+const FILE = "d-c"
 const TITLE = "Discharge Article Library for Clinicians | Home Safety Solutions"
 const DESC = "For PTs, OTs, social workers, nurses and discharge planners: find plain-language home safety articles by patient need and send a packet by text or email."
 

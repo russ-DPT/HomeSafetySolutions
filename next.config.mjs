@@ -33,10 +33,14 @@ const nextConfig = {
       { source: "/caregivers.html", destination: "/for-family", permanent: true },
       { source: "/resources-pace", destination: "/resources/pace", permanent: true },
       { source: "/resources-pace.html", destination: "/resources/pace", permanent: true },
-      { source: "/discharge-library", destination: "/resources/discharge", permanent: true },
-      { source: "/discharge-library.html", destination: "/resources/discharge", permanent: true },
-      { source: "/resources-discharge", destination: "/resources/discharge", permanent: true },
-      { source: "/resources-discharge.html", destination: "/resources/discharge", permanent: true },
+      { source: "/discharge-library", destination: "/d/c", permanent: true },
+      { source: "/discharge-library.html", destination: "/d/c", permanent: true },
+      { source: "/resources/discharge", destination: "/d/c", permanent: true },
+      { source: "/resources-discharge", destination: "/d/c", permanent: true },
+      { source: "/resources-discharge.html", destination: "/d/c", permanent: true },
+      { source: "/dc", destination: "/d/c", permanent: true },
+      { source: "/d-c", destination: "/d/c", permanent: true },
+      { source: "/d-c.html", destination: "/d/c", permanent: true },
     ]
   },
   async rewrites() {
@@ -57,7 +61,7 @@ const nextConfig = {
       // Single-segment: every page HTML file lives at the top level of /public.
       afterFiles: [
         { source: "/resources/pace", destination: "/resources-pace.html" },
-        { source: "/resources/discharge", destination: "/resources-discharge.html" },
+        { source: "/d/c", destination: "/d-c.html" },
         { source: "/:path", destination: "/:path.html" },
       ],
     }
