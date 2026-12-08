@@ -81,16 +81,18 @@ function card(a) {
       </li>`
 }
 
-const roleRadios = lib.roles.map((r, i) => `          <label class="dl-role"><input type="radio" name="dl-role" value="${r.id}"${i === 0 ? " checked" : ""}><span>${esc(r.label)}</span></label>`).join("\n")
+const roleOptions = lib.roles.map((r) => `            <option value="${r.id}">${esc(r.label)}</option>`).join("\n")
 
-const groupsHtml = lib.groups.map((g) => {
-  const chips = lib.needs.filter((n) => n.group === g.id)
-  return `        <div class="dl-group" data-group="${g.id}">
-          <p class="dl-group-label" id="dl-g-${g.id}">${esc(g.label)}</p>
-          <ul class="dl-chips" aria-labelledby="dl-g-${g.id}">
-${chips.map((n) => `            <li><button type="button" class="dl-chip" data-need="${n.id}" aria-pressed="false">${esc(n.label)} <span class="dl-chip-count">${n.slugs.length}</span><span class="visually-hidden"> articles</span></button></li>`).join("\n")}
-          </ul>
-        </div>`
+// Sidebar filters: one checkbox list per group, so 30 needs scan as a short
+// labelled list instead of a wall of buttons.
+const filtersHtml = lib.groups.map((g) => {
+  const needs = lib.needs.filter((n) => n.group === g.id)
+  return `          <fieldset class="dl-fgroup">
+            <legend>${esc(g.label)}</legend>
+            <ul>
+${needs.map((n) => `              <li><label class="dl-check"><input type="checkbox" data-need="${n.id}" value="${n.id}"><span class="dl-check-label">${esc(n.label)}</span><span class="dl-check-count">${n.slugs.length}<span class="visually-hidden"> articles</span></span></label></li>`).join("\n")}
+            </ul>
+          </fieldset>`
 }).join("\n")
 
 const packetsHtml = lib.packets.map((p) => `      <li class="dl-starter" data-roles="${p.roles.join(" ")}">
@@ -110,55 +112,71 @@ const clientData = {
   defaultPicks: lib.defaultPicks,
 }
 
-const main = `<main id="main" tabindex="-1">
-<section class="page-head dl-head"><div class="wrap">
-  <p class="breadcrumb"><a href="/">Home</a> / <a href="/for-professionals">For professionals</a> / Discharge article library</p>
-  <div class="stripe-rule" aria-hidden="true"></div>
-  <h1>Discharge article library</h1>
-  <p class="lede">For physical and occupational therapists, social workers, nurses and discharge planners. Find plain-language articles for what your patient is going home to, build a packet, and send it by text or email in under a minute.</p>
-  <ul class="dl-promises" aria-label="How the library works">
-    <li>${icon("i-check")}${curated.length} articles, all written by a licensed physical therapist</li>
-    <li>${icon("i-check")}No patient information is sent to or stored by this site</li>
-    <li>${icon("i-check")}Every article has a printable PDF for patients without a phone</li>
-  </ul>
-</div></section>
-
-<section class="page-body dl-body"><div class="wrap dl-layout">
-
-  <div class="dl-finder no-narrate" data-dl>
-    <section class="dl-panel" aria-labelledby="dl-find-h">
-      <h2 id="dl-find-h">Find articles for your patient</h2>
-
-      <fieldset class="dl-roles">
-        <legend>Your discipline <span class="dl-optional">(sorts the needs you use most to the top)</span></legend>
-        <div class="dl-role-row">
-${roleRadios}
-        </div>
-      </fieldset>
-
+const main = `<main id="main" tabindex="-1" data-dl>
+<section class="page-head dl-head"><div class="wrap dl-head-grid">
+  <div class="dl-head-text">
+    <p class="breadcrumb"><a href="/">Home</a> / <a href="/for-professionals">For professionals</a> / Discharge article library</p>
+    <div class="stripe-rule" aria-hidden="true"></div>
+    <div class="dl-title-row"><h1>Discharge article library</h1></div>
+    <p class="lede">${curated.length} plain-language articles for PTs, OTs, social workers, nurses and D/C planners to send at discharge. Nothing about your patient is sent or stored.</p>
+    <div class="dl-find no-narrate">
       <form class="dl-search" role="search" action="/articles" method="get">
-        <label for="dl-q">Search by diagnosis, equipment or concern</label>
+        <div class="dl-search-label"><label for="dl-q">Search by diagnosis, equipment or concern</label><span class="dl-hint" id="dl-q-hint">Clinical shorthand works: CVA, BPPV, O2, FWW</span></div>
         <div class="search-row">
-          <input id="dl-q" name="q" type="search" autocomplete="off" spellcheck="false" maxlength="120" placeholder="For example: THR, rollator, COPD, lives alone" aria-describedby="dl-q-hint">
+          <input id="dl-q" name="q" type="search" autocomplete="off" spellcheck="false" maxlength="120" placeholder="THR, CVA, rollator, COPD, lives alone..." aria-describedby="dl-q-hint">
           <button type="submit" class="btn btn-primary"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</button>
         </div>
-        <p class="dl-hint" id="dl-q-hint">Clinical shorthand works too: CVA, BPPV, O2, FWW, polypharmacy.</p>
       </form>
-
-      <div class="dl-needs" role="group" aria-labelledby="dl-needs-h">
-        <div class="dl-needs-head">
-          <p id="dl-needs-h" class="dl-needs-title">What does the patient need? <span class="dl-optional">Pick one or more.</span></p>
-          <button type="button" class="link-button" data-clear-needs hidden>Clear choices</button>
+      <div class="dl-quick">
+        <div class="dl-quick-head">
+          <label for="dl-role">Quick picks for</label>
+          <select id="dl-role" name="role">
+${roleOptions}
+          </select>
         </div>
-${groupsHtml}
+        <ul class="dl-chips" data-quick aria-label="Quick picks"></ul>
       </div>
-    </section>
+    </div>
+  </div>
+
+  <aside class="dl-packet no-narrate" id="packet" aria-labelledby="dl-packet-h" data-packet>
+    <div class="dl-packet-inner">
+      <p class="dl-packet-eyebrow">Discharge packet</p>
+      <h2 id="dl-packet-h" tabindex="-1" data-packet-count>Build your packet</h2>
+      <p class="dl-packet-empty" data-packet-empty>Choose <strong>Add to packet</strong> on any article below, or start from a <a href="#starters">ready-made packet</a>.</p>
+      <ol class="dl-packet-list" data-packet-list></ol>
+      <div class="dl-packet-actions" data-packet-actions hidden>
+        <button type="button" class="btn btn-primary" data-packet-send>${icon("i-share")}Send by text or email</button>
+        <button type="button" class="btn btn-secondary btn-small" data-packet-print>${icon("i-print")}Print the list</button>
+        <button type="button" class="link-button" data-packet-clear>Clear packet</button>
+      </div>
+      <span class="visually-hidden" aria-live="polite" data-packet-live></span>
+      <p class="dl-packet-privacy">Your own messaging or email app sends it. We never see the patient's number, address or name. The packet is kept only in this browser tab.</p>
+    </div>
+  </aside>
+</div></section>
+
+<section class="page-body dl-body"><div class="wrap dl-finder no-narrate">
+
+  <div class="dl-browse">
+    <aside class="dl-filters" aria-labelledby="dl-filters-h">
+      <button type="button" class="btn btn-secondary dl-filters-toggle" data-filters-toggle aria-expanded="false" aria-controls="dl-filter-panel">Filter by need <span data-filter-count></span></button>
+      <div class="dl-filter-panel" id="dl-filter-panel">
+        <div class="dl-filters-head">
+          <h2 id="dl-filters-h">Filter by need</h2>
+          <button type="button" class="link-button" data-clear-needs hidden>Clear all</button>
+        </div>
+        <p class="dl-filters-note">Shows articles that cover any need you tick.</p>
+${filtersHtml}
+      </div>
+    </aside>
 
     <section class="dl-results-wrap" aria-labelledby="dl-results-h">
       <div class="dl-results-head">
         <h2 id="dl-results-h" data-results-title>Often shared at discharge</h2>
         <button type="button" class="btn btn-secondary btn-small" data-show-all>Show all ${curated.length} articles</button>
       </div>
+      <ul class="dl-active" data-active aria-label="Active filters" hidden></ul>
       <p class="dl-status" id="dl-status" role="status" aria-live="polite"></p>
       <ol class="dl-results" data-results>
 ${curated.map(card).join("\n")}
@@ -173,31 +191,15 @@ ${curated.map(card).join("\n")}
         <ol class="dl-more-list" data-more-list></ol>
       </details>
     </section>
-
-    <section class="dl-starters-wrap" aria-labelledby="dl-starters-h">
-      <h2 id="dl-starters-h">Starter packets</h2>
-      <p class="section-note">Ready-made sets for the discharges you see most. Add one, then remove or add articles to fit your patient.</p>
-      <ul class="dl-starters">
-${packetsHtml}
-      </ul>
-    </section>
   </div>
 
-  <aside class="dl-packet no-narrate" id="packet" aria-labelledby="dl-packet-h" data-packet>
-    <div class="dl-packet-inner">
-      <p class="dl-packet-eyebrow">Discharge packet</p>
-      <h2 id="dl-packet-h" tabindex="-1" data-packet-count>No articles yet</h2>
-      <p class="dl-packet-empty" data-packet-empty>Choose <strong>Add to packet</strong> on any article, or add a starter packet.</p>
-      <ol class="dl-packet-list" data-packet-list></ol>
-      <div class="dl-packet-actions" data-packet-actions hidden>
-        <button type="button" class="btn btn-primary" data-packet-send>${icon("i-share")}Send by text or email</button>
-        <button type="button" class="btn btn-secondary btn-small" data-packet-print>${icon("i-print")}Print the list</button>
-        <button type="button" class="link-button" data-packet-clear>Clear packet</button>
-      </div>
-      <span class="visually-hidden" aria-live="polite" data-packet-live></span>
-      <p class="dl-packet-privacy">Your own messaging or email app sends the packet. We never see the patient's number, address or name. The packet is kept only in this browser tab.</p>
-    </div>
-  </aside>
+  <section class="dl-starters-wrap" id="starters" aria-labelledby="dl-starters-h">
+    <h2 id="dl-starters-h">Ready-made packets</h2>
+    <p class="section-note">Sets for the discharges you see most. Add one, then remove or add articles to fit your patient.</p>
+    <ul class="dl-starters">
+${packetsHtml}
+    </ul>
+  </section>
 
   <div class="dl-mini no-print no-narrate" data-packet-mini hidden>
     <a href="#packet" data-mini-count>Packet: 0 articles</a>
